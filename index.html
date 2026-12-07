@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Roadmap Magasins" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Roadmap Tournées Magasins — Cycle 2 Semaines (2–3 mag/jour)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f4f6f9;
+      --card: #ffffff;
+      --secondary: #eef2f6;
+      --secondary-foreground: #1e293b;
+      --border: #dce3ec;
+      --foreground: #0f172a;
+      --muted-foreground: #526071;
+      --placeholder: #8a97a8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0891b2;
+      --chart-3: #7c3aed;
+      --chart-4: #ea580c;
+      --chart-5: #db2777;
+      --chart-6: #0d9488;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #0b1120;
+        --card: #111827;
+        --secondary: #1e293b;
+        --secondary-foreground: #e2e8f0;
+        --border: #283548;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --chart-1: #60a5fa;
+        --chart-2: #22d3ee;
+        --chart-3: #a78bfa;
+        --chart-4: #fb923c;
+        --chart-5: #f472b6;
+        --chart-6: #2dd4bf;
+      }
+    }
+    :root[data-theme="dark"] {
+      --background: #0b1120;
+      --card: #111827;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --border: #283548;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #22d3ee;
+      --chart-3: #a78bfa;
+      --chart-4: #fb923c;
+      --chart-5: #f472b6;
+      --chart-6: #2dd4bf;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .pin-group { cursor: pointer; transition: transform 0.15s ease; }
+    .pin-group:hover .pin-ring { stroke-width: 3; }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .pulse-circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.4s ease-out infinite;
+    }
+    .store-card-selected {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 md:p-6">
+  <div class="max-w-7xl mx-auto space-y-4 md:space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 md:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg md:text-xl font-semibold tracking-tight text-[var(--foreground)]">
+            Roadmap Tournées Magasins
+          </h1>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            🏠 Les Mureaux (78130)
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]">
+            🎯 2 à 3 magasins max / jour
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)]">
+            💻 Lundi TT · 🏡 Vendredis proches maison
+          </span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          19 magasins sur 8 journées (2 à 3 mag/jour max). Vendredis réservés aux magasins les plus proches des Mureaux, et Normandie regroupée Mardi–Mercredi S2 (1 nuitée).
+        </p>
+      </div>
+
+      <!-- Progress summary -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 min-w-[260px]">
+        <div class="flex-1 bg-[var(--background)] border border-[var(--border)] rounded-lg px-3.5 py-2.5">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="text-[var(--muted-foreground)] font-medium">Avancement cycle</span>
+            <span id="progressText" class="font-semibold tabular-nums text-[var(--foreground)]">0 / 19 (0%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+            <div id="progressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--success);"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="themeToggleBtn" type="button" title="Basculer thème clair / sombre" class="px-2.5 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer whitespace-nowrap">
+            🌙
+          </button>
+          <button id="copySummaryBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer whitespace-nowrap">
+            Copier suivi
+          </button>
+          <button id="resetBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--error)] hover:border-[var(--error)] transition cursor-pointer whitespace-nowrap">
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Week Selector + Day Pills -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-week-filter="all" class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] transition cursor-pointer">
+            Cycle complet (19)
+          </button>
+          <button type="button" data-week-filter="s1" class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] transition cursor-pointer">
+            Semaine 1 · IDF (9)
+          </button>
+          <button type="button" data-week-filter="s2" class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] transition cursor-pointer">
+            Semaine 2 · Sud IDF + Normandie (10)
+          </button>
+        </div>
+        <span id="weekStatsReadout" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+      </div>
+
+      <div id="dayPillsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+    </section>
+
+    <!-- Main 2-column Grid: Map + Interactive Roadmap -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+      <!-- Left: Interactive Map Panel -->
+      <section class="xl:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+        <!-- Map Toolbar -->
+        <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-medium text-[var(--muted-foreground)] mr-1">Zone :</span>
+            <button type="button" data-zoom="global" class="zoom-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] transition cursor-pointer">
+              Vue globale
+            </button>
+            <button type="button" data-zoom="idf" class="zoom-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] transition cursor-pointer">
+              Île-de-France (13)
+            </button>
+            <button type="button" data-zoom="normandie" class="zoom-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] transition cursor-pointer">
+              Normandie (6)
+            </button>
+          </div>
+          <label class="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
+            <input id="toggleLabels" type="checkbox" checked class="accent-[var(--primary)] cursor-pointer" />
+            Afficher noms
+          </label>
+        </div>
+
+        <!-- SVG Map Container -->
+        <div class="relative w-full bg-[var(--background)]">
+          <svg id="mapSvg" viewBox="0 0 820 540" class="w-full h-auto block select-none" role="img" aria-label="Carte interactive des tournées magasins"></svg>
+
+          <!-- Hover Tooltip -->
+          <div id="mapTooltip" class="hidden pointer-events-none absolute z-20 px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] shadow-lg text-xs max-w-[240px]">
+          </div>
+        </div>
+
+        <!-- Selected Store Quick Action Bar -->
+        <div id="selectedBar" class="px-4 py-3 border-t border-[var(--border)] bg-[var(--card)] flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-[var(--muted-foreground)]">
+            Clique sur un point de la carte pour inspecter le magasin ou le marquer comme visité.
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Day-by-Day Interactive Checklist -->
+      <section class="xl:col-span-5 space-y-3">
+        <!-- Status Filter + Search -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-status-filter="all" class="status-filter-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] cursor-pointer transition">
+              Tous
+            </button>
+            <button type="button" data-status-filter="todo" class="status-filter-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] cursor-pointer transition">
+              À visiter
+            </button>
+            <button type="button" data-status-filter="done" class="status-filter-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] cursor-pointer transition">
+              Visités
+            </button>
+          </div>
+          <input id="searchInput" type="text" placeholder="Rechercher un magasin..." class="px-2.5 py-1 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] w-44" />
+        </div>
+
+        <!-- Dynamic Days List -->
+        <div id="daysContainer" class="space-y-3"></div>
+      </section>
+    </div>
+
+    <!-- Tip Footer -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <div>
+        <strong class="text-[var(--foreground)]">Cadence respectée :</strong> max 3 magasins/jour, vendredis à 5–15 min des Mureaux (Mantes + Flins en S1, Cergy + Chambourcy en S2) et <strong class="text-[var(--foreground)]">1 seule nuitée Normandie</strong> (Mar S2 → Mer S2).
+      </div>
+      <span id="saveIndicator" class="text-xs whitespace-nowrap" style="color: var(--success);">✓ Sauvegarde locale active</span>
+    </footer>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'roadmap_magasins_les_mureaux_v1';
+
+    const HOME = {
+      name: 'Les Mureaux (Domicile)',
+      postal: '78130',
+      lat: 48.9889,
+      lon: 1.9114,
+      query: 'Les Mureaux 78130, France'
+    };
+
+    const DAYS = [
+      // SEMAINE 1 (9 magasins — 100% IDF, retour maison chaque soir, Vendredi ultra-proche)
+      {
+        id: 's1_mardi',
+        week: 's1',
+        shortLabel: 'Mar S1',
+        label: 'Mardi S1',
+        title: 'Essonne Sud-Ouest',
+        colorVar: '--chart-4',
+        km: '~155 km',
+        drive: '~2h10 route',
+        overnight: false,
+        note: 'Les points les plus au sud d’IDF en début de semaine (2 magasins seulement pour un rythme fluide).',
+        returnHome: true
+      },
+      {
+        id: 's1_mercredi',
+        week: 's1',
+        shortLabel: 'Mer S1',
+        label: 'Mercredi S1',
+        title: 'Essonne Nord / Axe RN7',
+        colorVar: '--chart-5',
+        km: '~125 km',
+        drive: '~1h45 route',
+        overnight: false,
+        note: 'Duo très proche (10 min entre Viry-Châtillon et Athis-Mons).',
+        returnHome: true
+      },
+      {
+        id: 's1_jeudi',
+        week: 's1',
+        shortLabel: 'Jeu S1',
+        label: 'Jeudi S1',
+        title: 'Yvelines Centre & Hauts-de-Seine',
+        colorVar: '--chart-3',
+        km: '~100 km',
+        drive: '~1h35 route',
+        overnight: false,
+        note: 'Boucle fluide Montesson → Boulogne → Plaisir (3 magasins max).',
+        returnHome: true
+      },
+      {
+        id: 's1_vendredi',
+        week: 's1',
+        shortLabel: 'Ven S1',
+        label: 'Vendredi S1',
+        title: 'Proche domicile · Yvelines Ouest 🏡',
+        colorVar: '--chart-1',
+        km: '~45 km',
+        drive: '~35 min route',
+        overnight: false,
+        note: '🏡 Vendredi tout près de la maison : Mantes (15 min) puis Flins-sur-Seine à 5 min des Mureaux.',
+        returnHome: true
+      },
+
+      // SEMAINE 2 (10 magasins — Normandie Mar–Mer avec 1 nuitée + Vendredi proche maison)
+      {
+        id: 's2_mardi',
+        week: 's2',
+        shortLabel: 'Mar S2',
+        label: 'Mardi S2',
+        title: 'Normandie J1 : Rouen → Côte Picarde',
+        colorVar: '--chart-3',
+        km: '~225 km',
+        drive: '~2h30 route',
+        overnight: true,
+        note: 'Départ Normandie en début de semaine. Rouen & Mont-Saint-Aignan sont à 15 min. 🌙 Nuitée conseillée secteur Dieppe / Fécamp.',
+        returnHome: false
+      },
+      {
+        id: 's2_mercredi',
+        week: 's2',
+        shortLabel: 'Mer S2',
+        label: 'Mercredi S2',
+        title: 'Normandie J2 : Côte d’Albâtre → Retour',
+        colorVar: '--chart-1',
+        km: '~255 km',
+        drive: '~3h00 route',
+        overnight: false,
+        note: 'Enchaînement Fécamp → Montivilliers → Gruchet-le-Valasse, puis retour maison dès mercredi soir (A131/A13).',
+        returnHome: true
+      },
+      {
+        id: 's2_jeudi',
+        week: 's2',
+        shortLabel: 'Jeu S2',
+        label: 'Jeudi S2',
+        title: 'Essonne Est & Val-de-Marne',
+        colorVar: '--chart-6',
+        km: '~130 km',
+        drive: '~1h50 route',
+        overnight: false,
+        note: 'Duo proche (15 min entre Montgeron et Thiais Belle Épine).',
+        returnHome: true
+      },
+      {
+        id: 's2_vendredi',
+        week: 's2',
+        shortLabel: 'Ven S2',
+        label: 'Vendredi S2',
+        title: 'Proche domicile · 95 & 78 🏡',
+        colorVar: '--chart-2',
+        km: '~65 km',
+        drive: '~1h00 route',
+        overnight: false,
+        note: '🏡 Vendredi tout près des Mureaux : Cergy puis Chambourcy, retour maison en 15 minutes.',
+        returnHome: true
+      }
+    ];
+
+    const STORES = [
+      // SEMAINE 1 — MARDI (2)
+      { id: 'villebon', day: 's1_mardi', order: 1, name: 'Villebon-sur-Yvette', dept: '91', lat: 48.6975, lon: 2.2308, driveFromPrev: '40 min (de Les Mureaux)', query: 'Villebon-sur-Yvette 91140, France', lp: { global: 'l', idf: 'l', normandie: 'l' } },
+      { id: 'etampes', day: 's1_mardi', order: 2, name: 'Étampes 2', dept: '91', lat: 48.4352, lon: 2.1622, driveFromPrev: '30 min (puis 1h00 maison)', query: 'Etampes 91150, France', lp: { global: 'r', idf: 'r', normandie: 'r' } },
+
+      // SEMAINE 1 — MERCREDI (2)
+      { id: 'viry', day: 's1_mercredi', order: 1, name: 'Viry-Châtillon', dept: '91', lat: 48.6708, lon: 2.3750, driveFromPrev: '48 min (de Les Mureaux)', query: 'Viry-Chatillon 91170, France', lp: { global: 'b', idf: 'b', normandie: 'b' } },
+      { id: 'athis', day: 's1_mercredi', order: 2, name: 'Athis-Mons', dept: '91', lat: 48.7072, lon: 2.3886, driveFromPrev: '10 min (puis 48 min maison)', query: 'Athis-Mons 91200, France', lp: { global: 'l', idf: 'l', normandie: 'l' } },
+
+      // SEMAINE 1 — JEUDI (3)
+      { id: 'montesson', day: 's1_jeudi', order: 1, name: 'Montesson', dept: '78', lat: 48.9094, lon: 2.1489, driveFromPrev: '25 min (de Les Mureaux)', query: 'Montesson 78360, France', lp: { global: 'tr', idf: 'tr', normandie: 'r' } },
+      { id: 'boulogne', day: 's1_jeudi', order: 2, name: 'Boulogne', dept: '92', lat: 48.8397, lon: 2.2399, driveFromPrev: '22 min', query: 'Boulogne-Billancourt 92100, France', lp: { global: 'r', idf: 'r', normandie: 'r' } },
+      { id: 'plaisir', day: 's1_jeudi', order: 3, name: 'Plaisir', dept: '78', lat: 48.8178, lon: 1.9472, driveFromPrev: '25 min (puis 22 min maison)', query: 'Plaisir 78370, France', lp: { global: 'bl', idf: 'l', normandie: 'l' } },
+
+      // SEMAINE 1 — VENDREDI (2 — PROCHE MAISON)
+      { id: 'mantes', day: 's1_vendredi', order: 1, name: 'Mantes-la-Jolie', dept: '78', lat: 48.9908, lon: 1.7167, driveFromPrev: '15 min (de Les Mureaux)', query: 'Mantes-la-Jolie 78200, France', lp: { global: 'b', idf: 't', normandie: 'b' } },
+      { id: 'flins', day: 's1_vendredi', order: 2, name: 'Flins-sur-Seine', dept: '78', lat: 48.9647, lon: 1.8725, driveFromPrev: '15 min (puis 5 min maison 🏡)', query: 'Flins-sur-Seine 78410, France', lp: { global: 'bl', idf: 'bl', normandie: 'bl' } },
+
+      // SEMAINE 2 — MARDI (3 — NORMANDIE J1)
+      { id: 'rouen', day: 's2_mardi', order: 1, name: 'Rouen Saint-Sever', dept: '76', lat: 49.4289, lon: 1.0819, driveFromPrev: '1h05 (A13 de Les Mureaux)', query: 'Centre Commercial Saint-Sever Rouen 76100, France', lp: { global: 'bl', idf: 'b', normandie: 'bl' } },
+      { id: 'msa', day: 's2_mardi', order: 2, name: 'Mont-Saint-Aignan', dept: '76', lat: 49.4628, lon: 1.0933, driveFromPrev: '15 min', query: 'Mont-Saint-Aignan 76130, France', lp: { global: 'tr', idf: 't', normandie: 'tr' } },
+      { id: 'mers', day: 's2_mardi', order: 3, name: 'Mers-les-Bains', dept: '80', lat: 50.0672, lon: 1.3878, driveFromPrev: '1h10 (🌙 nuitée secteur)', query: 'Mers-les-Bains 80350, France', lp: { global: 'r', idf: 'r', normandie: 'r' } },
+
+      // SEMAINE 2 — MERCREDI (3 — NORMANDIE J2)
+      { id: 'fecamp', day: 's2_mercredi', order: 1, name: 'Fécamp', dept: '76', lat: 49.7578, lon: 0.3806, driveFromPrev: '45–75 min (selon hôtel)', query: 'Fecamp 76400, France', lp: { global: 't', idf: 't', normandie: 't' } },
+      { id: 'lehavre', day: 's2_mercredi', order: 2, name: 'Le Havre Montivilliers', dept: '76', lat: 49.5461, lon: 0.1886, driveFromPrev: '35 min', query: 'Montivilliers 76290, France', lp: { global: 'b', idf: 'b', normandie: 'b' } },
+      { id: 'gruchet', day: 's2_mercredi', order: 3, name: 'Gruchet-le-Valasse', dept: '76', lat: 49.5553, lon: 0.4847, driveFromPrev: '25 min (puis 1h35 maison)', query: 'Gruchet-le-Valasse 76210, France', lp: { global: 'r', idf: 'r', normandie: 'r' } },
+
+      // SEMAINE 2 — JEUDI (2)
+      { id: 'montgeron', day: 's2_jeudi', order: 1, name: 'Montgeron', dept: '91', lat: 48.7075, lon: 2.4553, driveFromPrev: '52 min (de Les Mureaux)', query: 'Montgeron 91230, France', lp: { global: 'r', idf: 'r', normandie: 'r' } },
+      { id: 'thiais', day: 's2_jeudi', order: 2, name: 'Thiais Belle Épine', dept: '94', lat: 48.7567, lon: 2.3711, driveFromPrev: '15 min (puis 45 min maison)', query: 'Centre Commercial Belle Epine Thiais 94320, France', lp: { global: 'tr', idf: 'tr', normandie: 'tr' } },
+
+      // SEMAINE 2 — VENDREDI (2 — PROCHE MAISON)
+      { id: 'cergy', day: 's2_vendredi', order: 1, name: 'Cergy', dept: '95', lat: 49.0361, lon: 2.0631, driveFromPrev: '22 min (de Les Mureaux)', query: 'Cergy 95000, France', lp: { global: 'tr', idf: 't', normandie: 'r' } },
+      { id: 'chambourcy', day: 's2_vendredi', order: 2, name: 'Chambourcy', dept: '78', lat: 48.9061, lon: 2.0406, driveFromPrev: '25 min (puis 15 min maison 🏡)', query: 'Chambourcy 78240, France', lp: { global: 'l', idf: 'bl', normandie: 'l' } }
+    ];
+
+    const SEA_POLYGON = [
+      [-0.30, 50.35], [1.90, 50.35], [1.62, 50.25], [1.48, 50.18], [1.38, 50.07],
+      [1.25, 49.98], [1.08, 49.93], [0.71, 49.87], [0.37, 49.76], [0.20, 49.71],
+      [0.06, 49.51], [0.11, 49.48], [0.28, 49.46], [0.23, 49.42], [0.07, 49.36],
+      [-0.12, 49.28], [-0.30, 49.25]
+    ];
+
+    const SEINE_PATH = [
+      [2.52, 48.61], [2.41, 48.72], [2.35, 48.85], [2.23, 48.84], [2.15, 48.91],
+      [2.07, 48.99], [1.91, 49.00], [1.72, 49.00], [1.48, 49.09], [1.36, 49.24],
+      [1.15, 49.31], [1.09, 49.44], [0.72, 49.52], [0.45, 49.47], [0.16, 49.46]
+    ];
+
+    const PARIS_CENTER = { lon: 2.3488, lat: 48.8534 };
+
+    const BOUNDS = {
+      global:    { minLon: -0.05, maxLon: 2.75, minLat: 48.32, maxLat: 50.20 },
+      idf:       { minLon: 1.62,  maxLon: 2.66, minLat: 48.36, maxLat: 49.12 },
+      normandie: { minLon: -0.05, maxLon: 2.08, minLat: 48.88, maxLat: 50.18 }
+    };
+
+    let state = {
+      visited: {},
+      notes: {},
+      weekFilter: 'all',    // 'all' | 's1' | 's2'
+      dayFilter: 'all',     // 'all' | day.id
+      statusFilter: 'all',  // 'all' | 'todo' | 'done'
+      zoom: 'global',
+      selectedStoreId: null,
+      editingNoteId: null,
+      confirmReset: false,
+      showLabels: true,
+      search: ''
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.visited) state.visited = parsed.visited;
+          if (parsed.notes) state.notes = parsed.notes;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          visited: state.visited,
+          notes: state.notes
+        }));
+      } catch (e) {}
+    }
+
+    function getDayMeta(dayId) {
+      return DAYS.find(d => d.id === dayId);
+    }
+
+    function getVisibleDays() {
+      return DAYS.filter(d => {
+        if (state.weekFilter !== 'all' && d.week !== state.weekFilter) return false;
+        if (state.dayFilter !== 'all' && d.id !== state.dayFilter) return false;
+        return true;
+      });
+    }
+
+    function isDayFocused(dayId) {
+      const d = getDayMeta(dayId);
+      if (state.weekFilter !== 'all' && d.week !== state.weekFilter) return false;
+      if (state.dayFilter !== 'all' && d.id !== state.dayFilter) return false;
+      return true;
+    }
+
+    function project(lon, lat, bounds, width = 820, height = 540, pad = 38) {
+      const cosLat = Math.cos(((bounds.minLat + bounds.maxLat) / 2) * Math.PI / 180);
+      const spanX = (bounds.maxLon - bounds.minLon) * cosLat;
+      const spanY = (bounds.maxLat - bounds.minLat);
+      const availW = width - pad * 2;
+      const availH = height - pad * 2;
+      const scale = Math.min(availW / spanX, availH / spanY);
+      const offsetX = pad + (availW - spanX * scale) / 2;
+      const offsetY = pad + (availH - spanY * scale) / 2;
+      const x = offsetX + (lon - bounds.minLon) * cosLat * scale;
+      const y = offsetY + (bounds.maxLat - lat) * scale;
+      return { x, y };
+    }
+
+    function buildGoogleMapsUrl(dayId) {
+      const dayStores = STORES.filter(s => s.day === dayId).sort((a, b) => a.order - b.order);
+      const dayMeta = getDayMeta(dayId);
+      const stops = [];
+      if (dayId !== 's2_mercredi') stops.push(HOME.query);
+      dayStores.forEach(s => stops.push(s.query));
+      if (dayMeta.returnHome) stops.push(HOME.query);
+      return 'https://www.google.com/maps/dir/' + stops.map(encodeURIComponent).join('/');
+    }
+
+    function toggleVisited(storeId) {
+      if (state.visited[storeId]) {
+        delete state.visited[storeId];
+      } else {
+        const now = new Date();
+        state.visited[storeId] = now.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleDayVisited(dayId) {
+      const dayStores = STORES.filter(s => s.day === dayId);
+      const allDone = dayStores.every(s => !!state.visited[s.id]);
+      const today = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
+      dayStores.forEach(s => {
+        if (allDone) {
+          delete state.visited[s.id];
+        } else {
+          state.visited[s.id] = state.visited[s.id] || today;
+        }
+      });
+      saveState();
+      renderAll();
+    }
+
+    function setNote(storeId, text) {
+      const cleaned = text.trim();
+      if (cleaned) state.notes[storeId] = cleaned;
+      else delete state.notes[storeId];
+      saveState();
+      renderAll();
+    }
+
+    function getLabelOffset(pos) {
+      switch (pos) {
+        case 't':  return { dx: 0, dy: -15, anchor: 'middle' };
+        case 'b':  return { dx: 0, dy: 21, anchor: 'middle' };
+        case 'l':  return { dx: -14, dy: 4, anchor: 'end' };
+        case 'r':  return { dx: 14, dy: 4, anchor: 'start' };
+        case 'tr': return { dx: 12, dy: -11, anchor: 'start' };
+        case 'tl': return { dx: -12, dy: -11, anchor: 'end' };
+        case 'br': return { dx: 12, dy: 17, anchor: 'start' };
+        case 'bl': return { dx: -12, dy: 17, anchor: 'end' };
+        default:   return { dx: 13, dy: 4, anchor: 'start' };
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderDayPills() {
+      const grid = document.getElementById('dayPillsGrid');
+      grid.innerHTML = '';
+
+      const weekDays = DAYS.filter(d => state.weekFilter === 'all' || d.week === state.weekFilter);
+      weekDays.forEach(day => {
+        const ds = STORES.filter(s => s.day === day.id);
+        const dd = ds.filter(s => !!state.visited[s.id]).length;
+        const active = state.dayFilter === day.id;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'text-left bg-[var(--background)] border rounded-lg px-3 py-2 transition cursor-pointer';
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+        btn.style.boxShadow = active ? '0 0 0 1px var(--primary)' : 'none';
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-semibold text-[var(--foreground)] truncate">${day.label}</span>
+            <span class="inline-flex items-center gap-1 shrink-0">
+              <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${dd}/${ds.length}</span>
+              <span class="w-2.5 h-2.5 rounded-full" style="background: var(${day.colorVar});"></span>
+            </span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${day.title}</div>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.dayFilter = (state.dayFilter === day.id) ? 'all' : day.id;
+          if (state.dayFilter === 's2_mardi' || state.dayFilter === 's2_mercredi') {
+            state.zoom = 'normandie';
+          } else if (state.dayFilter !== 'all') {
+            state.zoom = 'idf';
+          } else {
+            state.zoom = state.weekFilter === 's1' ? 'idf' : 'global';
+          }
+          renderAll();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderMap() {
+      const svg = document.getElementById('mapSvg');
+      const bounds = BOUNDS[state.zoom];
+      const W = 820, H = 540;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      svg.innerHTML = '';
+
+      function el(tag, attrs = {}, parent = svg) {
+        const node = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+        parent.appendChild(node);
+        return node;
+      }
+
+      // Grid
+      const gridG = el('g', { opacity: '0.25' });
+      for (let gx = 80; gx < W; gx += 80) el('line', { x1: gx, y1: 0, x2: gx, y2: H, stroke: 'var(--border)', 'stroke-width': '1', 'stroke-dasharray': '3 5' }, gridG);
+      for (let gy = 80; gy < H; gy += 80) el('line', { x1: 0, y1: gy, x2: W, y2: gy, stroke: 'var(--border)', 'stroke-width': '1', 'stroke-dasharray': '3 5' }, gridG);
+
+      // Sea
+      const seaPts = SEA_POLYGON.map(([lon, lat]) => {
+        const p = project(lon, lat, bounds, W, H);
+        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+      }).join(' ');
+      el('polygon', { points: seaPts, fill: 'var(--primary)', 'fill-opacity': '0.09', stroke: 'var(--primary)', 'stroke-opacity': '0.32', 'stroke-width': '1.5' });
+
+      if (state.zoom !== 'idf') {
+        const seaLblPos = project(0.55, 50.03, bounds, W, H);
+        const t = el('text', { x: seaLblPos.x, y: seaLblPos.y, fill: 'var(--muted-foreground)', 'font-size': '12', 'font-style': 'italic', 'letter-spacing': '2', opacity: '0.65' });
+        t.textContent = 'LA MANCHE';
+      }
+
+      // Seine
+      const seineD = SEINE_PATH.map(([lon, lat], i) => {
+        const p = project(lon, lat, bounds, W, H);
+        return `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+      }).join(' ');
+      el('path', { d: seineD, fill: 'none', stroke: 'var(--primary)', 'stroke-opacity': '0.28', 'stroke-width': state.zoom === 'global' ? '2.5' : '3.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+
+      // Paris circle
+      const parisP = project(PARIS_CENTER.lon, PARIS_CENTER.lat, bounds, W, H);
+      if (parisP.x > -40 && parisP.x < W + 40 && parisP.y > -40 && parisP.y < H + 40) {
+        el('circle', { cx: parisP.x, cy: parisP.y, r: state.zoom === 'idf' ? 28 : 14, fill: 'var(--muted-foreground)', 'fill-opacity': '0.08', stroke: 'var(--muted-foreground)', 'stroke-opacity': '0.3', 'stroke-dasharray': '3 3' });
+        const pt = el('text', { x: parisP.x, y: parisP.y + 4, 'text-anchor': 'middle', fill: 'var(--muted-foreground)', 'font-size': '12', opacity: '0.7' });
+        pt.textContent = 'Paris';
+      }
+
+      // Route polylines
+      const homeP = project(HOME.lon, HOME.lat, bounds, W, H);
+      const routesG = el('g', {});
+
+      DAYS.forEach(day => {
+        const focused = isDayFocused(day.id);
+        const dayStores = STORES.filter(s => s.day === day.id).sort((a, b) => a.order - b.order);
+        const pts = [];
+        if (day.id !== 's2_mercredi') {
+          pts.push(homeP);
+        } else {
+          const mers = STORES.find(s => s.id === 'mers');
+          const fecamp = STORES.find(s => s.id === 'fecamp');
+          const mp = project(mers.lon, mers.lat, bounds, W, H);
+          const fp = project(fecamp.lon, fecamp.lat, bounds, W, H);
+          el('line', {
+            x1: mp.x, y1: mp.y, x2: fp.x, y2: fp.y,
+            stroke: `var(${day.colorVar})`,
+            'stroke-width': focused ? '2' : '1',
+            'stroke-dasharray': '5 5',
+            opacity: focused ? '0.55' : '0.1'
+          }, routesG);
+        }
+        dayStores.forEach(s => pts.push(project(s.lon, s.lat, bounds, W, H)));
+        if (day.returnHome) pts.push(homeP);
+
+        const dStr = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        el('path', {
+          d: dStr,
+          fill: 'none',
+          stroke: `var(${day.colorVar})`,
+          'stroke-width': focused ? (state.dayFilter === day.id ? '3.2' : '2.1') : '1',
+          'stroke-linejoin': 'round',
+          'stroke-linecap': 'round',
+          opacity: focused ? '0.78' : '0.1'
+        }, routesG);
+      });
+
+      // Home Pin
+      const homeG = el('g', { class: 'pin-group' });
+      el('circle', { cx: homeP.x, cy: homeP.y, r: '12', fill: 'var(--card)', stroke: 'var(--foreground)', 'stroke-width': '2.5' }, homeG);
+      const hIcon = el('text', { x: homeP.x, y: homeP.y + 4, 'text-anchor': 'middle', 'font-size': '12' }, homeG);
+      hIcon.textContent = '🏠';
+      if (state.showLabels) {
+        const hLabel = el('text', { x: homeP.x + 15, y: homeP.y - 10, fill: 'var(--foreground)', 'font-size': '12', 'font-weight': '700', 'paint-order': 'stroke', stroke: 'var(--background)', 'stroke-width': '3.5' }, homeG);
+        hLabel.textContent = 'Les Mureaux (78)';
+      }
+
+      // Store Pins
+      const pinsG = el('g', {});
+      STORES.forEach(store => {
+        const p = project(store.lon, store.lat, bounds, W, H);
+        if (p.x < -15 || p.x > W + 15 || p.y < -15 || p.y > H + 15) return;
+
+        const day = getDayMeta(store.day);
+        const isVisited = !!state.visited[store.id];
+        const isSelected = state.selectedStoreId === store.id;
+        const focused = isDayFocused(store.day);
+        const matchesStatus = state.statusFilter === 'all' ||
+          (state.statusFilter === 'done' && isVisited) ||
+          (state.statusFilter === 'todo' && !isVisited);
+
+        const dimmed = !focused || !matchesStatus;
+        const fillCol = isVisited ? 'var(--success)' : `var(${day.colorVar})`;
+
+        const g = el('g', { class: 'pin-group', opacity: dimmed ? '0.2' : '1' }, pinsG);
+
+        if (isSelected) {
+          el('circle', { cx: p.x, cy: p.y, r: '13', fill: 'none', stroke: fillCol, 'stroke-width': '2.5', class: 'pulse-circle' }, g);
+        }
+
+        el('circle', {
+          cx: p.x, cy: p.y,
+          r: isSelected ? '12' : '10',
+          fill: fillCol,
+          stroke: 'var(--card)',
+          'stroke-width': isSelected ? '3' : '2',
+          class: 'pin-ring'
+        }, g);
+
+        const numTxt = el('text', { x: p.x, y: p.y + 4, 'text-anchor': 'middle', fill: 'var(--card)', 'font-size': '11', 'font-weight': '700' }, g);
+        numTxt.textContent = isVisited ? '✓' : String(store.order);
+
+        if (state.showLabels && !dimmed) {
+          const lpKey = store.lp[state.zoom] || 'r';
+          const off = getLabelOffset(lpKey);
+          const lbl = el('text', {
+            x: p.x + off.dx,
+            y: p.y + off.dy,
+            'text-anchor': off.anchor,
+            fill: 'var(--foreground)',
+            'font-size': '12',
+            'font-weight': isSelected ? '700' : '500',
+            'paint-order': 'stroke',
+            stroke: 'var(--background)',
+            'stroke-width': '3.5',
+            'stroke-linejoin': 'round'
+          }, g);
+          lbl.textContent = store.name;
+        }
+
+        g.addEventListener('mouseenter', (evt) => showTooltip(evt, store));
+        g.addEventListener('mousemove', (evt) => positionTooltip(evt));
+        g.addEventListener('mouseleave', hideTooltip);
+        g.addEventListener('click', () => {
+          state.selectedStoreId = store.id;
+          renderAll();
+          const card = document.getElementById('store-card-' + store.id);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    }
+
+    function showTooltip(evt, store) {
+      const tip = document.getElementById('mapTooltip');
+      const day = getDayMeta(store.day);
+      const isVisited = !!state.visited[store.id];
+      const note = state.notes[store.id];
+      tip.innerHTML = `
+        <div class="font-semibold text-[var(--foreground)]">${store.name} (${store.dept})</div>
+        <div class="text-[var(--muted-foreground)] mt-0.5">${day.label} · Étape ${store.order} · ${store.driveFromPrev}</div>
+        <div class="mt-1 font-medium" style="color: ${isVisited ? 'var(--success)' : 'var(--warning)'}">
+          ${isVisited ? '✓ Visité le ' + state.visited[store.id] : '○ À visiter'}
+        </div>
+        ${note ? `<div class="mt-1 pt-1 border-t border-[var(--border)] text-[var(--muted-foreground)] italic">${escapeHtml(note)}</div>` : ''}
+      `;
+      tip.classList.remove('hidden');
+      positionTooltip(evt);
+    }
+
+    function positionTooltip(evt) {
+      const tip = document.getElementById('mapTooltip');
+      const container = tip.parentElement.getBoundingClientRect();
+      let left = evt.clientX - container.left + 14;
+      let top = evt.clientY - container.top - 10;
+      if (left + 240 > container.width) left = evt.clientX - container.left - 250;
+      if (top < 8) top = 8;
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+    }
+
+    function hideTooltip() {
+      document.getElementById('mapTooltip').classList.add('hidden');
+    }
+
+    function renderSelectedBar() {
+      const bar = document.getElementById('selectedBar');
+      if (!state.selectedStoreId) {
+        bar.innerHTML = `<div class="text-xs text-[var(--muted-foreground)]">Clique sur un point de la carte pour inspecter le magasin, ouvrir Google Maps ou le marquer comme visité.</div>`;
+        return;
+      }
+      const s = STORES.find(x => x.id === state.selectedStoreId);
+      const day = getDayMeta(s.day);
+      const isVisited = !!state.visited[s.id];
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query)}`;
+
+      bar.innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full shrink-0" style="background: ${isVisited ? 'var(--success)' : `var(${day.colorVar})`}"></span>
+          <div>
+            <div class="text-xs font-semibold text-[var(--foreground)]">${s.name} (${s.dept}) — ${day.label} #${s.order}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Trajet : ${s.driveFromPrev}${isVisited ? ' · Visité le ' + state.visited[s.id] : ''}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="${mapsUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">
+            Google Maps ↗
+          </a>
+          <button type="button" id="selectedToggleBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition" style="background: ${isVisited ? 'var(--secondary)' : 'var(--primary)'}; color: ${isVisited ? 'var(--secondary-foreground)' : 'var(--primary-foreground)'};">
+            ${isVisited ? 'Marquer non visité' : '✓ Marquer visité'}
+          </button>
+        </div>
+      `;
+      document.getElementById('selectedToggleBtn').addEventListener('click', () => toggleVisited(s.id));
+    }
+
+    function renderDaysList() {
+      const container = document.getElementById('daysContainer');
+      container.innerHTML = '';
+
+      const query = state.search.trim().toLowerCase();
+      const visibleDays = getVisibleDays();
+      let lastWeek = null;
+
+      visibleDays.forEach(day => {
+        const allDayStores = STORES.filter(s => s.day === day.id).sort((a, b) => a.order - b.order);
+        const filteredStores = allDayStores.filter(s => {
+          const isV = !!state.visited[s.id];
+          if (state.statusFilter === 'done' && !isV) return false;
+          if (state.statusFilter === 'todo' && isV) return false;
+          if (query && !s.name.toLowerCase().includes(query) && !s.dept.includes(query)) return false;
+          return true;
+        });
+
+        if (filteredStores.length === 0 && (query || state.statusFilter !== 'all')) return;
+
+        // Week separator + Lundi Télétravail banner
+        if (day.week !== lastWeek) {
+          lastWeek = day.week;
+          const wkHeader = document.createElement('div');
+          wkHeader.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-2.5 flex items-center justify-between gap-2';
+          const isS1 = day.week === 's1';
+          wkHeader.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-[var(--foreground)]">${isS1 ? '📅 Semaine 1 — Île-de-France (9 mag)' : '📅 Semaine 2 — Sud IDF + Normandie (10 mag)'}</span>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] whitespace-nowrap">💻 Lundi : Télétravail</span>
+          `;
+          container.appendChild(wkHeader);
+        }
+
+        const doneCount = allDayStores.filter(s => !!state.visited[s.id]).length;
+        const allDone = doneCount === allDayStores.length;
+
+        const card = document.createElement('div');
+        card.className = 'bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden';
+
+        const header = document.createElement('div');
+        header.className = 'px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2';
+        header.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background: var(${day.colorVar});"></span>
+            <div>
+              <div class="text-xs font-semibold text-[var(--foreground)]">${day.label} — ${day.title}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${doneCount}/${allDayStores.length} visités · ${day.km} · ${day.drive}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <a href="${buildGoogleMapsUrl(day.id)}" target="_blank" rel="noopener" title="Ouvrir toute la tournée dans Google Maps" class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">
+              Itinéraire ↗
+            </a>
+            <button type="button" data-toggle-day="${day.id}" class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] cursor-pointer transition">
+              ${allDone ? 'Décocher' : 'Tout cocher'}
+            </button>
+          </div>
+        `;
+        card.appendChild(header);
+
+        const noteBar = document.createElement('div');
+        noteBar.className = 'px-4 py-2 bg-[var(--background)] border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]';
+        noteBar.textContent = day.note;
+        card.appendChild(noteBar);
+
+        const list = document.createElement('div');
+        list.className = 'divide-y divide-[var(--border)]';
+
+        filteredStores.forEach(store => {
+          const isVisited = !!state.visited[store.id];
+          const isSelected = state.selectedStoreId === store.id;
+          const noteVal = state.notes[store.id] || '';
+          const isEditingNote = state.editingNoteId === store.id;
+
+          const row = document.createElement('div');
+          row.id = 'store-card-' + store.id;
+          row.className = `px-4 py-2.5 space-y-2 transition ${isSelected ? 'bg-[var(--secondary)] store-card-selected' : 'hover:bg-[var(--background)]'}`;
+
+          row.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 flex-1 min-w-0">
+                <input type="checkbox" ${isVisited ? 'checked' : ''} data-check="${store.id}" class="mt-0.5 w-4 h-4 accent-[var(--primary)] cursor-pointer shrink-0" aria-label="Marquer ${store.name} comme visité" />
+                <div class="flex-1 min-w-0 cursor-pointer" data-select="${store.id}">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-semibold shrink-0" style="background: ${isVisited ? 'var(--success)' : `var(${day.colorVar})`}; color: var(--card);">
+                      ${isVisited ? '✓' : store.order}
+                    </span>
+                    <span class="text-xs font-semibold ${isVisited ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">
+                      ${store.name}
+                    </span>
+                    <span class="text-xs text-[var(--muted-foreground)]">(${store.dept})</span>
+                    ${isVisited ? `<span class="text-xs font-medium" style="color: var(--success);">· ${state.visited[store.id]}</span>` : ''}
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5 pl-7">
+                    🚗 ${store.driveFromPrev}
+                  </div>
+                  ${noteVal && !isEditingNote ? `<div class="text-xs text-[var(--foreground)] mt-1 pl-7 italic">📝 ${escapeHtml(noteVal)}</div>` : ''}
+                </div>
+              </div>
+              <button type="button" data-note-btn="${store.id}" class="px-2 py-1 rounded text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--background)] border border-[var(--border)] cursor-pointer shrink-0">
+                ${isEditingNote ? 'Fermer' : (noteVal ? 'Note ✎' : '+ Note')}
+              </button>
+            </div>
+            ${isEditingNote ? `
+              <form data-note-form="${store.id}" class="pl-7 flex items-center gap-2">
+                <input type="text" data-note-input="${store.id}" value="${escapeHtml(noteVal)}" placeholder="Ex : Point RM, remodeling, RAS..." class="flex-1 px-2.5 py-1 text-xs rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+                <button type="submit" class="px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">OK</button>
+              </form>
+            ` : ''}
+          `;
+
+          row.querySelector(`[data-check="${store.id}"]`).addEventListener('change', () => toggleVisited(store.id));
+          row.querySelector(`[data-select="${store.id}"]`).addEventListener('click', () => {
+            state.selectedStoreId = store.id;
+            renderAll();
+          });
+          row.querySelector(`[data-note-btn="${store.id}"]`).addEventListener('click', () => {
+            state.editingNoteId = isEditingNote ? null : store.id;
+            renderDaysList();
+            if (!isEditingNote) {
+              const inp = document.querySelector(`[data-note-input="${store.id}"]`);
+              if (inp) inp.focus();
+            }
+          });
+          if (isEditingNote) {
+            row.querySelector(`[data-note-form="${store.id}"]`).addEventListener('submit', (e) => {
+              e.preventDefault();
+              const inp = row.querySelector(`[data-note-input="${store.id}"]`);
+              state.editingNoteId = null;
+              setNote(store.id, inp.value);
+            });
+          }
+
+          list.appendChild(row);
+        });
+
+        card.appendChild(list);
+        card.querySelector(`[data-toggle-day="${day.id}"]`).addEventListener('click', () => toggleDayVisited(day.id));
+        container.appendChild(card);
+      });
+
+      if (!container.children.length) {
+        container.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">Aucun magasin ne correspond à ce filtre.</div>`;
+      }
+    }
+
+    function renderStatsAndControls() {
+      const total = STORES.length;
+      const done = STORES.filter(s => !!state.visited[s.id]).length;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('progressText').textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const s1Stores = STORES.filter(s => getDayMeta(s.day).week === 's1');
+      const s2Stores = STORES.filter(s => getDayMeta(s.day).week === 's2');
+      const s1Done = s1Stores.filter(s => !!state.visited[s.id]).length;
+      const s2Done = s2Stores.filter(s => !!state.visited[s.id]).length;
+
+      document.getElementById('weekStatsReadout').textContent =
+        `S1 : ${s1Done}/${s1Stores.length} · S2 : ${s2Done}/${s2Stores.length} · 🌙 1 nuitée (Mar S2)`;
+
+      document.querySelectorAll('.week-filter-btn').forEach(btn => {
+        const active = btn.dataset.weekFilter === state.weekFilter;
+        btn.style.background = active ? 'var(--primary)' : 'var(--background)';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+      });
+
+      document.querySelectorAll('.zoom-btn').forEach(btn => {
+        const active = btn.dataset.zoom === state.zoom;
+        btn.style.background = active ? 'var(--primary)' : 'var(--background)';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+      });
+
+      document.querySelectorAll('.status-filter-btn').forEach(btn => {
+        const active = btn.dataset.statusFilter === state.statusFilter;
+        btn.style.background = active ? 'var(--primary)' : 'var(--background)';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+      });
+    }
+
+    function renderAll() {
+      renderStatsAndControls();
+      renderDayPills();
+      renderMap();
+      renderSelectedBar();
+      renderDaysList();
+    }
+
+    document.querySelectorAll('.week-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.weekFilter = btn.dataset.weekFilter;
+        state.dayFilter = 'all';
+        if (state.weekFilter === 's1') state.zoom = 'idf';
+        else state.zoom = 'global';
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.zoom-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.zoom = btn.dataset.zoom;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.status-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.statusFilter = btn.dataset.statusFilter;
+        renderAll();
+      });
+    });
+
+    document.getElementById('toggleLabels').addEventListener('change', (e) => {
+      state.showLabels = e.target.checked;
+      renderMap();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderDaysList();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      const btn = document.getElementById('resetBtn');
+      if (!state.confirmReset) {
+        state.confirmReset = true;
+        btn.textContent = 'Confirmer ?';
+        btn.style.borderColor = 'var(--error)';
+        btn.style.color = 'var(--error)';
+        setTimeout(() => {
+          if (state.confirmReset) {
+            state.confirmReset = false;
+            btn.textContent = 'Réinitialiser';
+            btn.style.borderColor = '';
+            btn.style.color = '';
+          }
+        }, 3500);
+        return;
+      }
+      state.confirmReset = false;
+      btn.textContent = 'Réinitialiser';
+      btn.style.borderColor = '';
+      btn.style.color = '';
+      state.visited = {};
+      state.notes = {};
+      state.editingNoteId = null;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('copySummaryBtn').addEventListener('click', async () => {
+      const lines = ['Suivi Roadmap Magasins — Cycle 2 Semaines (Départ Les Mureaux 78130)'];
+      DAYS.forEach(day => {
+        lines.push(`\n${day.label.toUpperCase()} — ${day.title}`);
+        STORES.filter(s => s.day === day.id).sort((a, b) => a.order - b.order).forEach(s => {
+          const mark = state.visited[s.id] ? `[x] (${state.visited[s.id]})` : '[ ]';
+          const note = state.notes[s.id] ? ` — ${state.notes[s.id]}` : '';
+          lines.push(`  ${mark} ${s.order}. ${s.name} (${s.dept})${note}`);
+        });
+      });
+      const text = lines.join('\n');
+      const btn = document.getElementById('copySummaryBtn');
+      const old = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '✓ Copié !';
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = '✓ Copié !';
+      }
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    });
+
+    // Standalone theme toggle (auto iOS/macOS + manual override)
+    const THEME_KEY = 'roadmap_magasins_theme_v1';
+    function isDarkActive() {
+      const explicit = document.documentElement.getAttribute('data-theme');
+      if (explicit === 'dark') return true;
+      if (explicit === 'light') return false;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    function syncThemeBtn() {
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = isDarkActive() ? '☀️' : '🌙';
+    }
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const next = isDarkActive() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      syncThemeBtn();
+      renderAll();
+    });
+
+    window.addEventListener('themechange', () => { syncThemeBtn(); renderAll(); });
+
+    syncThemeBtn();
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
